@@ -10,9 +10,10 @@
   if (!SG) return;
   /* Solo se publica lo terminado: las imágenes marcadas "pendiente" no salen
      en la web, y un proyecto sin ninguna imagen terminada no aparece (ni en
-     la grilla, ni en "Next project", ni por su dirección). */
+     la grilla, ni en "Next project", ni por su dirección). Lo mismo pasa con
+     un proyecto marcado oculto: true en projects.js. */
   function done(p) { return (p.images || []).filter(function (img) { return !img.pendiente; }); }
-  var P = (window.PROJECTS || []).filter(function (p) { return done(p).length > 0; });
+  var P = (window.PROJECTS || []).filter(function (p) { return !p.oculto && done(p).length > 0; });
   var esc = SG.esc, asset = SG.asset;
   var gsap = window.gsap;
 

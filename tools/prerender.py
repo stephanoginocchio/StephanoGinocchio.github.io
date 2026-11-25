@@ -115,6 +115,22 @@ def write_part(src, part, markup):
     return src[:f.inner_start] + '\n' + markup + '\n' + src[f.inner_end:]
 
 
+# Un proyecto oculto (oculto: true en projects.js) conserva su página propia,
+# pero con esta línea Google deja de indexarla. Se pone y se quita sola.
+NOINDEX = '<meta name="robots" content="noindex"><!-- proyecto oculto: lo pone y lo quita tools/prerender.py -->\n'
+
+
+def robots(src, hide):
+    src = src.replace(NOINDEX, '')
+    if not hide:
+        return src
+    anchor = src.find('<meta name="viewport"')
+    if anchor < 0:
+        raise SystemExit('No encontré dónde poner el noindex')
+    line_end = src.index('\n', anchor) + 1
+    return src[:line_end] + NOINDEX + src[line_end:]
+
+
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -141,10 +157,13 @@ def main():
 
         # proyectos con página propia
         page.goto(base + 'portfolio.html', wait_until='domcontentloaded')
-        own = page.evaluate("(window.PROJECTS || []).filter(p => p.page).map(p => p.page)")
+        own = page.evaluate("(window.PROJECTS || []).filter(p => p.page).map(p => [p.page, !!p.oculto])")
         pages = dict(PAGES)
-        for f in own:
+        hidden = set()
+        for f, oculto in own:
             pages[f] = ['header', 'project', 'footer']
+            if oculto:
+                hidden.add(f)
 
         for name, parts in pages.items():
             errors.clear()
@@ -160,6 +179,7 @@ def main():
                 if not got.get(part):
                     raise SystemExit(f'{name}: el JavaScript no dibujó "{part}"')
                 out = write_part(out, part, got[part])
+            out = robots(out, name in hidden)
             if out != src:
                 open(path, 'w', encoding='utf-8').write(out)
             print(f'{name:24s} {", ".join(parts):28s} {len(src):>6} → {len(out):>6} bytes')

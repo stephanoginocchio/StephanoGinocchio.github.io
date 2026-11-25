@@ -39,10 +39,16 @@
    Las placas pendientes NO se publican: la web muestra solo las imágenes
    terminadas, y un proyecto sin ninguna (hoy Khōra y Parallelo)
    no aparece hasta que le pongas la primera.
+
+   oculto: true saca un proyecto de la web sin borrarlo: no sale en la
+   grilla, ni en "Next project", ni por su dirección (su página propia
+   muestra "Este proyecto no existe" y Google deja de indexarla). Para
+   volver a mostrarlo, borra esa línea y pídele a Claude que regenere el HTML.
    ========================================================================== */
 window.PROJECTS = [
   {
     slug: 'rosana-nicanor',
+    oculto: true,   // no sale en la web (borra esta línea para mostrarlo)
     title: 'Rosana & Nicanor',
     subtitle: 'Invitación web de boda',
     service: 'Web',
@@ -102,6 +108,7 @@ window.PROJECTS = [
 
   {
     slug: 'vk-studio',
+    oculto: true,   // no sale en la web (borra esta línea para mostrarlo)
     page: 'vk-studio.html',   // página propia: se comparte como stephanoginocchio.com/vk-studio
     title: 'VK Studio',
     subtitle: 'Rebranding y manual de marca',
@@ -132,6 +139,7 @@ window.PROJECTS = [
 
   {
     slug: 'disenos-en-tendencia',
+    oculto: true,   // no sale en la web (borra esta línea para mostrarlo)
     page: 'disenos-en-tendencia.html',   // página propia: se comparte como stephanoginocchio.com/disenos-en-tendencia
     title: 'Diseños en Tendencia',
     subtitle: 'Video ad · VK Studio × Khōra',
