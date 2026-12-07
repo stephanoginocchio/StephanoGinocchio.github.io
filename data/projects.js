@@ -3,14 +3,18 @@
    Cada proyecto aparece en la grilla (home y portfolio) y tiene su página:
    project.html#slug
 
+   EL ORDEN DE ESTA LISTA ES EL ORDEN EN LA WEB: en la grilla (01, 02, 03…)
+   y en "Next project". Para cambiarlo, mueve el bloque completo del proyecto.
+
    Imágenes: la PRIMERA es la portada de la página del proyecto, la SEGUNDA va
-   junto al texto y el resto forma la galería. En la grilla salen todas, en orden.
+   junto al texto y el resto forma la galería.
 
    Medidas para diseñar (iguales para todos los proyectos; guías en el README):
    - Portada, computadora: 2560 × 1440 (16:9). Portada, celular: 1080 × 1920
      (9:16), en el campo mobile.
    - Imagen junto al texto: 1080 × 1200 (9:10).
-   - Grilla: 3 casillas por proyecto, 1080 × 1350 cada una (4:5), en grid.
+   - Grilla: una fila por proyecto con 3 imágenes de la misma altura, en grid:
+     la primera ancha, 1800 × 1200 (3:2), y dos verticales, 1080 × 1350 (4:5).
      { src: 'assets/img/proyectos/slug/01.jpg', thumb: '...01-sm.jpg',
        alt: 'Qué se ve', w: 1600, h: 1000 }
    - thumb es opcional (versión chica para la grilla, ~520 px de ancho).
@@ -25,9 +29,11 @@
    Tendencia): process es una lista de pasos { title, text, media: [...] } y
    result agrega un bloque "Resultado" con las imágenes desde la tercera.
 
-   grid es opcional: la lista de miniaturas para la grilla de home y
-   portfolio (mismo formato que images). Sin grid, salen todas las imágenes.
-   En la grilla, lo más vertical que 3:4 se recorta a 3:4.
+   grid es opcional: las 3 imágenes de la fila del proyecto en la grilla de
+   home y portfolio (mismo formato que images). Sin grid, salen las 3
+   primeras imágenes. Si una imagen no tiene la proporción de su casilla, se
+   recorta al centro; con pos elige qué parte se ve, como en CSS:
+   pos: '10% 50%' (horizontal, vertical; 0% = izquierda / arriba).
 
    page es opcional: un archivo .html propio del proyecto (como
    master-aplicador.html), con su título e imagen para la vista previa al
@@ -46,37 +52,6 @@
    volver a mostrarlo, borra esa línea y pídele a Claude que regenere el HTML.
    ========================================================================== */
 window.PROJECTS = [
-  {
-    slug: 'rosana-nicanor',
-    oculto: true,   // no sale en la web (borra esta línea para mostrarlo)
-    title: 'Rosana & Nicanor',
-    subtitle: 'Invitación web de boda',
-    service: 'Web',
-    year: '2026',
-    color: '#e8dcc6',
-    statement: ['Romanticismo editorial', 'en geometría precisa.'],
-    text: [
-      'Invitación web para la boda de Rosana y Nicanor en Tingo María. Una caligrafía script contra una sans fría y espaciada, terciopelo oscuro y crema: la emoción contenida en una retícula exacta.',
-      'Diseñada en Illustrator y programada a mano en HTML, CSS y JavaScript, sin plantillas. Portada con música, cuenta regresiva, ceremonia y recepción con mapa, galería, regalos, dress code y confirmación de asistencia.'
-    ],
-    credits: [
-      ['Año', '2026'],
-      ['Rol', 'Diseño y desarrollo'],
-      ['Herramientas', 'Illustrator · HTML · CSS · JS'],
-      ['Lugar', 'Tingo María, Perú']
-    ],
-    link: { label: 'Ver la carpeta en whiim', href: 'whiim/boda.html#rosana-nicanor' },
-    images: [
-      { src: 'assets/img/proyectos/rosana-nicanor/02.webp', thumb: 'assets/img/proyectos/rosana-nicanor/02-sm.webp', mobile: 'assets/img/bodas/rosana-nicanor/pantallas/hero.webp', w: 1600, h: 1000, alt: 'Portada de la invitación: Rosana y Nicanor caminando por un bosque, con su monograma, la fecha y el lugar.' },
-      { src: 'assets/img/proyectos/rosana-nicanor/01.webp', thumb: 'assets/img/proyectos/rosana-nicanor/01-sm.webp', w: 1600, h: 1000, alt: 'Pantalla de bienvenida en blanco y negro con los nombres y el botón para abrir la invitación.' },
-      { src: 'assets/img/proyectos/rosana-nicanor/03.webp', thumb: 'assets/img/proyectos/rosana-nicanor/03-sm.webp', w: 780, h: 900, alt: 'La pantalla de bienvenida en el celular.' },
-      { src: 'assets/img/proyectos/rosana-nicanor/04.webp', thumb: 'assets/img/proyectos/rosana-nicanor/04-sm.webp', w: 1600, h: 1122, alt: 'Sección de bienvenida con la fecha, el lugar y fotos de la pareja.' },
-      { src: 'assets/img/proyectos/rosana-nicanor/05.webp', thumb: 'assets/img/proyectos/rosana-nicanor/05-sm.webp', w: 1600, h: 770, alt: 'Ceremonia y recepción: fotos de cada lugar, horarios y botones para ver el mapa.' },
-      { src: 'assets/img/proyectos/rosana-nicanor/06.webp', thumb: 'assets/img/proyectos/rosana-nicanor/06-sm.webp', w: 780, h: 480, alt: 'Cuenta regresiva para el sí en el celular.' },
-      { src: 'assets/img/proyectos/rosana-nicanor/07.webp', thumb: 'assets/img/proyectos/rosana-nicanor/07-sm.webp', w: 1600, h: 926, alt: 'Galería de fotos de la pareja con el botón para ver más momentos.' }
-    ]
-  },
-
   {
     slug: 'master-aplicador',
     page: 'master-aplicador.html',   // página propia: se comparte como stephanoginocchio.com/master-aplicador
@@ -107,39 +82,7 @@ window.PROJECTS = [
   },
 
   {
-    slug: 'vk-studio',
-    oculto: true,   // no sale en la web (borra esta línea para mostrarlo)
-    page: 'vk-studio.html',   // página propia: se comparte como stephanoginocchio.com/vk-studio
-    title: 'VK Studio',
-    subtitle: 'Rebranding y manual de marca',
-    service: 'Visual',
-    year: '2025',
-    color: '#ff8cc6',
-    statement: ['Un logo inflado', 'y el sistema que lo sostiene.'],
-    text: [
-      'Identidad para VK Studio, academia y estudio de nail art de Lima que trata cada diseño como una obra. Un logo inflado y brillante como versión de arte para campañas, una versión plana para el día a día y una paleta de tres rosas con blanco, gris y negro.',
-      'El manual fija lo esencial para que la marca se vea igual en cada pieza: el espacio seguro del logo, las combinaciones de color aprobadas, los usos incorrectos y una pareja tipográfica, Neue Haas para títulos y Satoshi para textos.'
-    ],
-    credits: [
-      ['Año', '2025'],
-      ['Cliente', 'VK Studio'],
-      ['Rol', 'Identidad visual y manual de marca'],
-      ['Formato', 'Manual de marca · 12 láminas'],
-      ['Tipografías', 'Neue Haas · Satoshi']
-    ],
-    images: [
-      { src: 'assets/img/proyectos/vk-studio/01.webp', thumb: 'assets/img/proyectos/vk-studio/01-sm.webp', mobile: 'assets/img/proyectos/vk-studio/01-m.webp', w: 2400, h: 1350, alt: 'Logo de VK Studio en su versión inflada, rosa y brillante, sobre fondo negro.' },
-      { src: 'assets/img/proyectos/vk-studio/02.webp', thumb: 'assets/img/proyectos/vk-studio/02-sm.webp', w: 2400, h: 1350, alt: 'Versión de arte y versión plana del logo: VK y VK Studio en rosa y en blanco.' },
-      { src: 'assets/img/proyectos/vk-studio/03.webp', thumb: 'assets/img/proyectos/vk-studio/03-sm.webp', w: 2400, h: 1350, alt: 'Paleta de colores: Vivid Pink, Blush Pink, Pastel Pink, Pure White, Soft Gray y Deep Black, con sus códigos.' },
-      { src: 'assets/img/proyectos/vk-studio/04.webp', thumb: 'assets/img/proyectos/vk-studio/04-sm.webp', w: 2400, h: 1350, alt: 'Aplicaciones recomendadas: el logo y el nombre sobre fondos rosa, blanco y negro.' },
-      { src: 'assets/img/proyectos/vk-studio/05.webp', thumb: 'assets/img/proyectos/vk-studio/05-sm.webp', w: 2400, h: 1350, alt: 'Tipografía: Neue Haas para títulos y Satoshi para subtítulos y textos.' },
-      { src: 'assets/img/proyectos/vk-studio/06.webp', thumb: 'assets/img/proyectos/vk-studio/06-sm.webp', w: 2400, h: 1350, alt: 'Patrón de logos VK sobre rosa intenso.' }
-    ]
-  },
-
-  {
     slug: 'disenos-en-tendencia',
-    oculto: true,   // no sale en la web (borra esta línea para mostrarlo)
     page: 'disenos-en-tendencia.html',   // página propia: se comparte como stephanoginocchio.com/disenos-en-tendencia
     title: 'Diseños en Tendencia',
     subtitle: 'Video ad · VK Studio × Khōra',
@@ -211,7 +154,7 @@ window.PROJECTS = [
     grid: [
       { src: 'assets/img/proyectos/disenos-en-tendencia/01.webp', thumb: 'assets/img/proyectos/disenos-en-tendencia/01-sm.webp', w: 2048, h: 1212, alt: 'Uñas press-on de Khōra con relieve dorado bajo un foco de luz.' },
       { src: 'assets/img/proyectos/disenos-en-tendencia/ff-6kJ.webp', w: 540, h: 960, alt: 'Cuadro de un clip generado con Adobe Firefly: macro de la gema ámbar.' },
-      { src: 'assets/img/proyectos/disenos-en-tendencia/02.webp', thumb: 'assets/img/proyectos/disenos-en-tendencia/02-sm.webp', w: 720, h: 1275, alt: 'Portada del reel de Diseños en Tendencia.' }
+      { src: 'assets/img/proyectos/disenos-en-tendencia/02.webp', thumb: 'assets/img/proyectos/disenos-en-tendencia/02-sm.webp', w: 720, h: 1275, pos: '50% 15%', alt: 'Portada del reel de Diseños en Tendencia.' }
     ],
     result: {
       title: 'Resultado',
@@ -225,6 +168,80 @@ window.PROJECTS = [
       { video: 'assets/video/disenos-en-tendencia/anuncio.mp4', poster: 'assets/img/proyectos/disenos-en-tendencia/anuncio-poster.webp', thumb: 'assets/img/proyectos/disenos-en-tendencia/anuncio-poster-sm.webp', controls: true, w: 720, h: 1280, cap: 'Anuncio · 15 s', alt: 'Anuncio final de 15 segundos.' },
       { src: 'assets/img/proyectos/disenos-en-tendencia/ads-1.webp', thumb: 'assets/img/proyectos/disenos-en-tendencia/ads-1-sm.webp', w: 720, h: 1279, cap: 'Pieza fija · anuncio', alt: 'Pieza fija para anuncio con el temario y los datos de contacto.' },
       { src: 'assets/img/proyectos/disenos-en-tendencia/ads-2.webp', thumb: 'assets/img/proyectos/disenos-en-tendencia/ads-2-sm.webp', w: 720, h: 1279, cap: 'Pieza fija · con marco', alt: 'Variante de la pieza fija con marco ornamental.' }
+    ]
+  },
+
+  {
+    slug: 'rosana-nicanor',
+    title: 'Rosana & Nicanor',
+    subtitle: 'Invitación web de boda',
+    service: 'Web',
+    year: '2026',
+    color: '#e8dcc6',
+    statement: ['Romanticismo editorial', 'en geometría precisa.'],
+    text: [
+      'Invitación web para la boda de Rosana y Nicanor en Tingo María. Una caligrafía script contra una sans fría y espaciada, terciopelo oscuro y crema: la emoción contenida en una retícula exacta.',
+      'Diseñada en Illustrator y programada a mano en HTML, CSS y JavaScript, sin plantillas. Portada con música, cuenta regresiva, ceremonia y recepción con mapa, galería, regalos, dress code y confirmación de asistencia.'
+    ],
+    credits: [
+      ['Año', '2026'],
+      ['Rol', 'Diseño y desarrollo'],
+      ['Herramientas', 'Illustrator · HTML · CSS · JS'],
+      ['Lugar', 'Tingo María, Perú']
+    ],
+    link: { label: 'Ver la carpeta en whiim', href: 'whiim/boda.html#rosana-nicanor' },
+    /* En la grilla: la portada, la bienvenida en el celular y la cuenta
+       regresiva (la parte de arriba de la pantalla) */
+    grid: [
+      { src: 'assets/img/proyectos/rosana-nicanor/02.webp', thumb: 'assets/img/proyectos/rosana-nicanor/02-sm.webp', w: 1600, h: 1000, alt: 'Portada de la invitación: Rosana y Nicanor caminando por un bosque, con su monograma.' },
+      { src: 'assets/img/proyectos/rosana-nicanor/03.webp', thumb: 'assets/img/proyectos/rosana-nicanor/03-sm.webp', w: 780, h: 900, alt: 'La pantalla de bienvenida en el celular, con los nombres y el botón para abrir la invitación.' },
+      { src: 'assets/img/bodas/rosana-nicanor/pantallas/countdown.webp', w: 600, h: 1298, pos: '50% 0%', alt: 'Cuenta regresiva para el sí y el inicio de ceremonia y recepción, en el celular.' }
+    ],
+    images: [
+      { src: 'assets/img/proyectos/rosana-nicanor/02.webp', thumb: 'assets/img/proyectos/rosana-nicanor/02-sm.webp', mobile: 'assets/img/bodas/rosana-nicanor/pantallas/hero.webp', w: 1600, h: 1000, alt: 'Portada de la invitación: Rosana y Nicanor caminando por un bosque, con su monograma, la fecha y el lugar.' },
+      { src: 'assets/img/proyectos/rosana-nicanor/01.webp', thumb: 'assets/img/proyectos/rosana-nicanor/01-sm.webp', w: 1600, h: 1000, alt: 'Pantalla de bienvenida en blanco y negro con los nombres y el botón para abrir la invitación.' },
+      { src: 'assets/img/proyectos/rosana-nicanor/03.webp', thumb: 'assets/img/proyectos/rosana-nicanor/03-sm.webp', w: 780, h: 900, alt: 'La pantalla de bienvenida en el celular.' },
+      { src: 'assets/img/proyectos/rosana-nicanor/04.webp', thumb: 'assets/img/proyectos/rosana-nicanor/04-sm.webp', w: 1600, h: 1122, alt: 'Sección de bienvenida con la fecha, el lugar y fotos de la pareja.' },
+      { src: 'assets/img/proyectos/rosana-nicanor/05.webp', thumb: 'assets/img/proyectos/rosana-nicanor/05-sm.webp', w: 1600, h: 770, alt: 'Ceremonia y recepción: fotos de cada lugar, horarios y botones para ver el mapa.' },
+      { src: 'assets/img/proyectos/rosana-nicanor/06.webp', thumb: 'assets/img/proyectos/rosana-nicanor/06-sm.webp', w: 780, h: 480, alt: 'Cuenta regresiva para el sí en el celular.' },
+      { src: 'assets/img/proyectos/rosana-nicanor/07.webp', thumb: 'assets/img/proyectos/rosana-nicanor/07-sm.webp', w: 1600, h: 926, alt: 'Galería de fotos de la pareja con el botón para ver más momentos.' }
+    ]
+  },
+
+  {
+    slug: 'vk-studio',
+    page: 'vk-studio.html',   // página propia: se comparte como stephanoginocchio.com/vk-studio
+    title: 'VK Studio',
+    subtitle: 'Rebranding y manual de marca',
+    service: 'Visual',
+    year: '2025',
+    color: '#ff8cc6',
+    statement: ['Un logo inflado', 'y el sistema que lo sostiene.'],
+    text: [
+      'Identidad para VK Studio, academia y estudio de nail art de Lima que trata cada diseño como una obra. Un logo inflado y brillante como versión de arte para campañas, una versión plana para el día a día y una paleta de tres rosas con blanco, gris y negro.',
+      'El manual fija lo esencial para que la marca se vea igual en cada pieza: el espacio seguro del logo, las combinaciones de color aprobadas, los usos incorrectos y una pareja tipográfica, Neue Haas para títulos y Satoshi para textos.'
+    ],
+    credits: [
+      ['Año', '2025'],
+      ['Cliente', 'VK Studio'],
+      ['Rol', 'Identidad visual y manual de marca'],
+      ['Formato', 'Manual de marca · 12 láminas'],
+      ['Tipografías', 'Neue Haas · Satoshi']
+    ],
+    /* En la grilla: el logo, la versión de arte (recortada a su columna) y el
+       patrón rosa */
+    grid: [
+      { src: 'assets/img/proyectos/vk-studio/01.webp', thumb: 'assets/img/proyectos/vk-studio/01-sm.webp', w: 2400, h: 1350, alt: 'Logo de VK Studio en su versión inflada, rosa y brillante, sobre fondo negro.' },
+      { src: 'assets/img/proyectos/vk-studio/02.webp', thumb: 'assets/img/proyectos/vk-studio/02-sm.webp', w: 2400, h: 1350, pos: '7% 50%', alt: 'Versión de arte del logo: VK y VK Studio inflados, en rosa y en blanco.' },
+      { src: 'assets/img/proyectos/vk-studio/06.webp', thumb: 'assets/img/proyectos/vk-studio/06-sm.webp', w: 2400, h: 1350, alt: 'Patrón de logos VK sobre rosa intenso.' }
+    ],
+    images: [
+      { src: 'assets/img/proyectos/vk-studio/01.webp', thumb: 'assets/img/proyectos/vk-studio/01-sm.webp', mobile: 'assets/img/proyectos/vk-studio/01-m.webp', w: 2400, h: 1350, alt: 'Logo de VK Studio en su versión inflada, rosa y brillante, sobre fondo negro.' },
+      { src: 'assets/img/proyectos/vk-studio/02.webp', thumb: 'assets/img/proyectos/vk-studio/02-sm.webp', w: 2400, h: 1350, alt: 'Versión de arte y versión plana del logo: VK y VK Studio en rosa y en blanco.' },
+      { src: 'assets/img/proyectos/vk-studio/03.webp', thumb: 'assets/img/proyectos/vk-studio/03-sm.webp', w: 2400, h: 1350, alt: 'Paleta de colores: Vivid Pink, Blush Pink, Pastel Pink, Pure White, Soft Gray y Deep Black, con sus códigos.' },
+      { src: 'assets/img/proyectos/vk-studio/04.webp', thumb: 'assets/img/proyectos/vk-studio/04-sm.webp', w: 2400, h: 1350, alt: 'Aplicaciones recomendadas: el logo y el nombre sobre fondos rosa, blanco y negro.' },
+      { src: 'assets/img/proyectos/vk-studio/05.webp', thumb: 'assets/img/proyectos/vk-studio/05-sm.webp', w: 2400, h: 1350, alt: 'Tipografía: Neue Haas para títulos y Satoshi para subtítulos y textos.' },
+      { src: 'assets/img/proyectos/vk-studio/06.webp', thumb: 'assets/img/proyectos/vk-studio/06-sm.webp', w: 2400, h: 1350, alt: 'Patrón de logos VK sobre rosa intenso.' }
     ]
   },
 

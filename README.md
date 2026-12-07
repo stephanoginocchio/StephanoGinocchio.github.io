@@ -7,7 +7,7 @@ Web personal de Stephano Ginocchio + whiim (invitaciones web de boda), hecha a p
 | Página | Archivo | Contenido |
 |---|---|---|
 | Home | `index.html` | Hero líquido (Intuition / Structure), grilla de proyectos y servicios |
-| Portfolio | `portfolio.html` | La grilla completa |
+| Portfolio | `portfolio.html` | La grilla completa: una fila por proyecto |
 | Proyecto | `project.html#slug` | Una página por proyecto, armada desde `data/projects.js` |
 | My Profile | `profile.html` | Versión 1. La siguiente toma la forma de Parallelo |
 | 404 | `404.html` | GitHub Pages la muestra sola cuando una dirección no existe |
@@ -17,7 +17,7 @@ Web personal de Stephano Ginocchio + whiim (invitaciones web de boda), hecha a p
 ## Qué editar (todo lo de uso diario está en `/data`)
 
 - **`data/config.js`**: correo, ubicación, redes y el **WhatsApp de whiim**. Mientras el WhatsApp esté vacío, "Escríbenos" abre el chat de Instagram de @whiim__.
-- **`data/projects.js`**: proyectos del portafolio. La primera imagen es la portada, la segunda va junto al texto y el resto es la galería. Si todavía no tienes una imagen, deja `{ pendiente: '4/5', nota: 'Qué va aquí' }`: esa placa **no se publica**. La web muestra solo imágenes terminadas, y un proyecto sin ninguna (hoy Khōra y Parallelo) no aparece hasta que tenga la primera.
+- **`data/projects.js`**: proyectos del portafolio. **El orden de la lista es el orden en la web** (01, 02, 03… en la grilla y en "Next project"): para cambiarlo, mueve el bloque completo del proyecto. Hoy: Master Aplicador, Diseños en Tendencia, Rosana & Nicanor y VK Studio. Con `oculto: true` un proyecto sale de la web sin borrarse. La primera imagen es la portada, la segunda va junto al texto y el resto es la galería. Si todavía no tienes una imagen, deja `{ pendiente: '4/5', nota: 'Qué va aquí' }`: esa placa **no se publica**. La web muestra solo imágenes terminadas, y un proyecto sin ninguna (hoy Khōra y Parallelo) no aparece hasta que tenga la primera.
 - **Casos con desarrollo** (como Diseños en Tendencia): en `data/projects.js`, `process` agrega los pasos del proceso (título, texto e imágenes o videos) y `result` el bloque "Resultado". Los videos van en `assets/video/`, en MP4 H.264 de unos 720 px de ancho, con una imagen `poster`; se reproducen en silencio solo mientras se ven.
 - **`data/bodas.js`**: las carpetas del archivo de whiim.
 - **Textos de servicios**: en `index.html` (Visual / Editorial / Web).
@@ -27,7 +27,7 @@ Web personal de Stephano Ginocchio + whiim (invitaciones web de boda), hecha a p
 - **Cabecera de whiim**: se queda fija arriba. Al bajar, el logo se achica y aparece un degradado oscuro con desenfoque detrás. En celular, en vez de "Stephano Ginocchio / Home" hay una flecha para volver (si la persona venía de otra página del sitio, regresa ahí; si no, va a tu home). Los tamaños están como variables en `.wh-head` dentro de `assets/css/base.css`.
 - **Parallax de los heros** (home, whiim, proyectos y carpetas): el fondo baja más lento que la página y el texto de encima sube más rápido y se desvanece. La velocidad es el número de `data-parallax="0.4"` (0 = sin efecto; más alto = el fondo se queda más quieto). Está en `index.html`, `whiim/index.html`, `assets/js/personal.js` (proyectos) y `assets/js/whiim.js` (carpetas). Esto es solo con mouse: en celular y tablet un efecto atado al scroll con JavaScript se ve a saltos, así que ahí se usa el "efecto cortina": la portada se queda quieta y la página sube por encima. Es puro CSS (`position: sticky`, al final de `whiim.css` y `personal.css`) y lo mueve el propio navegador, por eso va suave.
 
-Imágenes: WebP o JPG, de 1600–2000 px de ancho para portadas y de 1200 px para el resto. Las miniaturas de la grilla (`thumb`) van bien a 520 px.
+Imágenes: WebP o JPG, de 1600–2000 px de ancho para portadas y de 1200 px para el resto. Las miniaturas (`thumb`) van a 520 px de ancho: la grilla las usa en pantallas chicas y pasa sola a la imagen grande cuando hace falta. Si una imagen de la grilla no tiene la proporción de su casilla, se recorta al centro; con `pos: '10% 50%'` eliges qué parte se ve (horizontal, vertical).
 
 ### Medidas para diseñar (iguales en todos los proyectos)
 
@@ -36,7 +36,8 @@ Imágenes: WebP o JPG, de 1600–2000 px de ancho para portadas y de 1200 px par
 | Portada, computadora | 2560 × 1440 (16:9) | Llena la pantalla y se recorta según el monitor: lo importante dentro del centro, de x 150 a 2410 y de y 170 a 1270. Arriba a la izquierda (unos 1220 × 500) la web escribe el título del proyecto y oscurece la parte de arriba. |
 | Portada, celular | 1080 × 1920 (9:16) | Campo `mobile`. Sale en pantallas verticales (celular y tablet parada). Lo importante entre y 650 y 1650, a 60 px de los lados: arriba va el título. |
 | Imagen junto al texto | 1080 × 1200 (9:10) | La segunda imagen. Se ve completa, sin recortes. |
-| Grilla (home y portfolio) | 1080 × 1350 (4:5) | 3 por proyecto, en el campo `grid`. Deja 48 px libres al borde (hace zoom al pasar el mouse) y textos de al menos 70 px de alto: en celular la casilla mide unos 180 px de ancho. La web pone el nombre del proyecto encima, fuera de la imagen. |
+| Grilla, imagen ancha | 1800 × 1200 (3:2) | La primera de las 3 del campo `grid`. Cada proyecto es una fila: el número, el nombre, el servicio y el año van a la izquierda, escritos por la web, fuera de la imagen. En celular va arriba, a todo el ancho (unos 370 px). |
+| Grilla, verticales | 1080 × 1350 (4:5) | La segunda y la tercera de `grid`, a la misma altura que la ancha. En celular van lado a lado (unos 180 px de ancho cada una): textos de al menos 70 px de alto. |
 | Vista previa al compartir | 1200 × 630 | `assets/img/og/`, JPG de menos de 300 KB. Lo clave en el centro. |
 
 ## Página propia para compartir un proyecto

@@ -69,29 +69,59 @@
   }
 
   /* ==========================================================================
-     GRILLA (home y portfolio)
+     GRILLA (home y portfolio): una fila por proyecto
+     A la izquierda el número, el nombre, la descripción, el servicio y el año.
+     A la derecha 3 imágenes de la misma altura: la primera ancha (3:2) y dos
+     verticales (4:5). Salen de "grid" en projects.js, o de las 3 primeras
+     imágenes si no hay "grid". Lo que no tiene esa proporción se recorta al
+     centro, o donde diga "pos".
+     En celular: la ancha arriba y las dos verticales lado a lado.
      ========================================================================== */
+  var SLOTS = [
+    /* proporción de la casilla y cuánto ocupa de la pantalla (para elegir la
+       imagen chica o la grande): [ancho máximo de pantalla, vw] */
+    { ar: 3 / 2, vw: [[699, 100], [859, 49], [0, 37]] },
+    { ar: 4 / 5, vw: [[699, 50], [859, 26], [0, 20]] },
+    { ar: 4 / 5, vw: [[699, 50], [859, 26], [0, 20]] }
+  ];
+  var THUMB_W = 520;   /* ancho de las miniaturas -sm */
+
+  function tile(img, slot) {
+    var full = img.video ? img.poster : img.src;
+    /* si la imagen es más ancha que su casilla, se ve más grande de lo que mide
+       la casilla: hay que pedirla en más resolución */
+    var k = Math.max(1, (img.w && img.h ? img.w / img.h : slot.ar) / slot.ar);
+    var sizes = slot.vw.map(function (s) {
+      return (s[0] ? '(max-width: ' + s[0] + 'px) ' : '') + Math.ceil(s[1] * k) + 'vw';
+    }).join(', ');
+    var set = img.thumb && img.w > THUMB_W
+      ? ' srcset="' + esc(asset(img.thumb)) + ' ' + THUMB_W + 'w, ' + esc(asset(full)) + ' ' + img.w + 'w" sizes="' + sizes + '"'
+      : '';
+    return '<span class="work__img" style="--ar:' + slot.ar.toFixed(4) + '">' +
+      '<img src="' + esc(asset(full)) + '"' + set + ' alt="' + esc(img.alt || '') + '"' +
+      (img.w ? ' width="' + img.w + '" height="' + img.h + '"' : '') +
+      (img.pos ? ' style="object-position:' + esc(img.pos) + '"' : '') +
+      ' loading="lazy" decoding="async">' +
+    '</span>';
+  }
+
   function renderWorks(grid) {
     if (!grid) return;
-    var html = '';
-    P.forEach(function (p) {
-      /* "grid" (opcional) elige qué miniaturas salen en la grilla; si no, todas las imágenes */
-      (p.grid || done(p)).forEach(function (img, i) {
-        var first = i === 0;
-        /* las piezas muy verticales (9:16) se recortan a 3:4 para no estirar la fila */
-        var r = ratio(img), tall = r < 0.75;
-        html +=
-          '<a class="work' + (tall ? ' work--tall' : '') + '" data-p="' + esc(p.slug) + '" href="' + projectUrl(p.slug) + '" style="--ar:' + Math.max(r, 0.75).toFixed(4) + '" data-reveal' +
-            (first ? ' aria-label="' + esc(p.title + ', ' + p.subtitle) + '"' : ' tabindex="-1" aria-hidden="true"') + '>' +
-            '<span class="work__meta">' +
-              (first ? '<span class="work__name">' + esc(p.title) + '</span>' : '') +
-              '<span class="work__n">' + (i + 1) + '</span>' +
-            '</span>' +
-            '<span class="work__media">' + media(p, img, i, { thumb: true }) + '</span>' +
-          '</a>';
-      });
-    });
-    grid.innerHTML = html;
+    grid.innerHTML = P.map(function (p, n) {
+      var imgs = (p.grid || done(p)).filter(function (img) { return !img.pendiente; }).slice(0, SLOTS.length);
+      return '<a class="work" data-p="' + esc(p.slug) + '" href="' + projectUrl(p.slug) + '" aria-label="' + esc(p.title + ': ' + p.subtitle) + '" data-reveal>' +
+        '<span class="work__info">' +
+          '<span class="work__n t-label">' + (n < 9 ? '0' : '') + (n + 1) + '</span>' +
+          '<span class="work__name">' + esc(p.title) + '</span>' +
+          '<span class="work__sub">' + esc(p.subtitle) + '</span>' +
+          '<span class="work__tags t-label">' +
+            (p.service ? '<span>' + esc(p.service) + '</span>' : '') +
+            (p.year ? '<span>' + esc(p.year) + '</span>' : '') +
+          '</span>' +
+        '</span>' +
+        '<span class="work__media">' + imgs.map(function (img, i) { return tile(img, SLOTS[i]); }).join('') + '</span>' +
+      '</a>';
+    }).join('');
 
     /* al pasar el mouse por un proyecto, se apagan los demás */
     if (!matchMedia('(hover: hover)').matches) return;
