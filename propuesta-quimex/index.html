@@ -56,7 +56,8 @@ img{max-width:100%;display:block;color:transparent}
 /* cabecera */
 .hdr{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 .hdr .wrap{display:flex;align-items:center;gap:28px;height:64px}
-.logo img{height:30px;width:auto}
+.logo img{height:38px;width:auto}
+@media(max-width:600px){.logo img{height:34px}}
 .nav{display:flex;gap:26px;margin-left:auto;font-size:14px}
 .nav a{text-decoration:none;color:#2b3240;padding:4px 0}
 .nav a.on{color:var(--q)}
@@ -215,6 +216,8 @@ main:focus,h1:focus{outline:none}
 .spec-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;max-width:none;margin-top:0}
 .spec-row div{display:flex;flex-direction:column;gap:6px;padding:14px 0 0;border-top-color:rgba(255,255,255,.22)}
 .spec-row div:last-child{border-bottom:0}
+.spec-row .big{font-size:clamp(28px,2.6vw,40px);line-height:1;letter-spacing:-.04em;color:#fff;margin-top:4px}
+.spec-row small{font-size:13px;line-height:1.4;color:rgba(255,255,255,.72)}
 .hero-bg .spec span:first-child{color:rgba(255,255,255,.6)}
 .spec-row div{animation:infoIn .9s var(--ease,ease) .5s both}
 .spec-row div:nth-child(2){animation-delay:.57s}.spec-row div:nth-child(3){animation-delay:.64s}.spec-row div:nth-child(4){animation-delay:.71s}.spec-row div:nth-child(5){animation-delay:.78s}
@@ -450,11 +453,11 @@ main:focus,h1:focus{outline:none}
         </div>
       </div>
       <div class="spec spec-row">
-        <div><span>Año de fundación</span><span>1986</span></div>
-        <div><span>Flota propia</span><span>+30 unidades</span></div>
-        <div><span>Locales</span><span>7, entre Lima y La Libertad</span></div>
-        <div><span>Cobertura</span><span>Todo el Perú</span></div>
-        <div><span>Homologaciones</span><span>SGS, Verified, Hodelpe y MEGA</span></div>
+        <div><span>Desde</span><span class="big">1986</span></div>
+        <div><span>Flota propia</span><span class="big">+30</span><small>camiones, cisternas y plataformas</small></div>
+        <div><span>Locales</span><span class="big">7</span><small>entre Lima y La Libertad</small></div>
+        <div><span>Cobertura</span><span class="big">Todo el Perú</span></div>
+        <div><span>Homologaciones</span><span class="big">4</span><small>SGS, Verified, Hodelpe y MEGA</small></div>
       </div>
     </div>
   </div>
