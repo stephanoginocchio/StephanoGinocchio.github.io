@@ -198,7 +198,7 @@ main:focus,h1:focus{outline:none}
 .hb-media .poster{transition:opacity .6s}
 .hero-bg.seam .hb-media iframe,.hero-bg.seam .hb-media .poster{opacity:0;transition-duration:.6s}
 .hero-bg::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,30,61,.34) 0%,rgba(15,30,61,.44) 30%,rgba(13,26,54,.7) 50%,rgba(11,22,46,.86) 75%,rgba(10,20,42,.93) 100%),linear-gradient(90deg,rgba(10,20,42,.3) 0%,rgba(10,20,42,0) 55%)}
-.hb-in{min-height:max(560px,min(calc(100svh - 95px),1000px));display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(32px,4vw,48px);padding-block:clamp(88px,10vw,200px) clamp(28px,3vw,40px)}
+.hb-in{min-height:max(560px,min(calc(100svh - 95px),1000px));display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(32px,4vw,48px);padding-block:clamp(88px,10vw,200px) clamp(44px,5vw,80px)}
 .hb-main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px clamp(32px,5vw,80px);align-items:end}
 .hb-title{display:flex;flex-direction:column;gap:16px}
 .hb-side{display:flex;flex-direction:column;gap:clamp(24px,2.6vw,36px)}
@@ -212,17 +212,21 @@ main:focus,h1:focus{outline:none}
 .btn-g:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .hero-bg .btn-w{border-color:#fff}
 .hero-bg .btn-w:hover{color:var(--q)}
-.spec-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;max-width:none;margin-top:0}
-.spec-row div{display:flex;flex-direction:column;gap:6px;padding:14px 0 0;border-top-color:rgba(255,255,255,.22)}
-.spec-row div:last-child{border-bottom:0}
-.spec-row .big{font-size:clamp(28px,2.6vw,40px);line-height:1;letter-spacing:-.04em;color:#fff;margin-top:4px}
-.spec-row small{font-size:13px;line-height:1.4;color:rgba(255,255,255,.72)}
-.hero-bg .spec span:first-child{color:rgba(255,255,255,.6)}
-.spec-row div{animation:infoIn .9s var(--ease,ease) .5s both}
-.spec-row div:nth-child(2){animation-delay:.57s}.spec-row div:nth-child(3){animation-delay:.64s}.spec-row div:nth-child(4){animation-delay:.71s}.spec-row div:nth-child(5){animation-delay:.78s}
+/* cifras dentro de «El rol de Quimex»: una por una, la línea se dibuja y el número sube */
+.figs{list-style:none;margin:clamp(56px,7vw,104px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(20px,2.4vw,36px)}
+.fig{position:relative;padding-top:clamp(18px,1.8vw,26px)}
+.fig::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);transform-origin:left center}
+.fig .n{font-size:clamp(32px,3.4vw,52px);font-weight:300;line-height:1;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums;margin-bottom:clamp(14px,1.4vw,20px)}
+.fig .k{font-size:15px;line-height:1.3}
+.fig .d{font-size:13px;line-height:1.45;color:var(--mut);margin-top:4px}
+.js .figs.anim .fig::before{transform:scaleX(0);transition:transform 1s var(--ease)}
+.js .figs.anim .fig .n,.js .figs.anim .fig .t{opacity:0;transform:translateY(12px);transition:opacity .8s var(--ease),transform 1s var(--ease)}
+.js .figs.anim .fig.on::before{transform:none}
+.js .figs.anim .fig.on .n{opacity:1;transform:none;transition-delay:.1s}
+.js .figs.anim .fig.on .t{opacity:1;transform:none;transition-delay:.25s}
 .hero-bg+.wrap{padding-top:clamp(56px,8vw,120px)}
 @media(max-width:1024px){.hb-main{grid-template-columns:minmax(0,1fr);align-items:start}.hero-bg .lead{max-width:52ch}}
-@media(max-width:860px){.hb-in{padding-top:clamp(96px,22vw,160px)}.spec-row{grid-template-columns:repeat(2,minmax(0,1fr))}.spec-row div{padding-bottom:12px}.spec-row div:last-child{grid-column:1/-1}.hero-bg::after{background:linear-gradient(180deg,rgba(15,30,61,.42) 0%,rgba(13,26,54,.72) 24%,rgba(11,22,46,.86) 55%,rgba(10,20,42,.93) 100%)}}
+@media(max-width:860px){.hb-in{padding-top:clamp(96px,22vw,160px)}.figs{grid-template-columns:minmax(0,1fr);margin-top:44px}.fig{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;align-items:baseline;padding:20px 0}.fig .n{font-size:32px;margin:0}.hero-bg::after{background:linear-gradient(180deg,rgba(15,30,61,.42) 0%,rgba(13,26,54,.72) 24%,rgba(11,22,46,.86) 55%,rgba(10,20,42,.93) 100%)}}
 /* productos */
 .phead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px clamp(28px,5vw,80px);align-items:end;padding-block:clamp(40px,6vw,88px) clamp(28px,3vw,40px)}
 .phead .col{display:flex;flex-direction:column;gap:22px}
@@ -720,7 +724,7 @@ if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(
 
 /* ===== Animaciones ===== */
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const REV = '.lbl,.lead,.prose,.hero .row,.spec:not(.spec-row) div,.pfilters,.pnote,.tgrid>div,.kv div,.certs>div,.seals-row,.acc,.svc-media,.next-link,.next-help,.docs>*,.rows a,.card,.panel .form,.small,.chips,.svc .head p,.dark .foot>*,.ed>.col>div:not(.photo):not(.kv):not(.docs),.footer .top>div,.footer .legal,.marquee,.tabs';
+const REV = '.lbl,.lead,.prose,.hero .row,.spec div,.pfilters,.pnote,.tgrid>div,.kv div,.certs>div,.seals-row,.acc,.svc-media,.next-link,.next-help,.docs>*,.rows a,.card,.panel .form,.small,.chips,.svc .head p,.dark .foot>*,.ed>.col>div:not(.photo):not(.kv):not(.docs),.footer .top>div,.footer .legal,.marquee,.tabs';
 const IMGS = '.photo,.band-photo,.feat,.dark .pic';
 const HEADS = 'main h1,main h2,.dark .foot h3,.footer .big';
 function splitWords(h) {
@@ -829,6 +833,28 @@ document.querySelectorAll('form[data-quote]').forEach((form, fi) => {
     const a = document.createElement('a'); a.href = waLink(msgOf(form)); a.target = '_blank'; a.rel = 'noopener'; a.click();
   });
 });
+
+/* cifras del inicio: los años se calculan solos; al verlas aparecen una por una,
+   la línea se dibuja y el número sube suave hasta su valor (sin efecto tragamonedas) */
+document.querySelectorAll('[data-since]').forEach(e => { e.textContent = new Date().getFullYear() - e.dataset.since; });
+const figs = document.querySelector('.figs');
+if (figs && !RM && 'IntersectionObserver' in window) {
+  const items = [...figs.children], STEP = 750, DUR = 850, WAIT = 150;
+  const easeOut = t => 1 - Math.pow(1 - t, 4);
+  const count = el => {
+    const to = +el.dataset.to, t0 = performance.now() + WAIT;
+    const tick = now => { const t = Math.min(Math.max((now - t0) / DUR, 0), 1); el.textContent = Math.round(to * easeOut(t)); if (t < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  items.forEach(it => { const c = it.querySelector('.c'); if (c) { c.dataset.to = c.textContent; c.textContent = '0'; } });
+  figs.classList.add('anim');
+  const ob = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    ob.disconnect();
+    items.forEach((it, i) => setTimeout(() => { it.classList.add('on'); const c = it.querySelector('.c'); if (c) count(c); }, i * STEP));
+  }, {rootMargin: '0px 0px -20% 0px'});
+  ob.observe(figs);
+}
 
 const view = document.querySelector('.view.on');
 if (view) play(view);
